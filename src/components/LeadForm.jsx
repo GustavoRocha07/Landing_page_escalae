@@ -83,9 +83,13 @@ export default function LeadForm() {
         });
       }
     } catch (err) {
+      console.error("Escalaê · falha ao enviar o formulário:", err);
+      const dev = ["localhost", "127.0.0.1", ""].includes(window.location.hostname);
       setStatus({
         type: "err",
-        msg: `Não conseguimos enviar agora. Tente de novo em instantes ou chame a gente no Instagram @${CONFIG.instagram}.`,
+        msg:
+          `Não conseguimos enviar agora. Tente de novo em instantes ou chame a gente no Instagram @${CONFIG.instagram}.` +
+          (dev ? ` [detalhe técnico: ${err.message}]` : ""),
       });
     } finally {
       setSending(false);

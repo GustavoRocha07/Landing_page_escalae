@@ -15,11 +15,16 @@ function calc(alvo) {
   return { done: false, d, h, m, s };
 }
 
+// O primeiro valor é fixo (igual no build e no navegador) para a hidratação não divergir.
+// Logo depois de montar, o efeito calcula o tempo real.
+const INICIAL = { done: false, d: 0, h: 0, m: 0, s: 0 };
+
 export function useCountdown(iso) {
   const alvo = new Date(iso).getTime();
-  const [t, setT] = useState(() => calc(alvo));
+  const [t, setT] = useState(INICIAL);
 
   useEffect(() => {
+    setT(calc(alvo));
     const id = setInterval(() => {
       const n = calc(alvo);
       setT(n);

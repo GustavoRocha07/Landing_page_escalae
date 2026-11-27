@@ -15,9 +15,16 @@ npm run dev              # abre em http://localhost:5173
 Para gerar a versão de produção:
 
 ```bash
-npm run build            # saída em dist/
+npm run build            # saída em dist/, com o HTML da página já pré-renderizado
 npm run preview          # testa o build localmente
+npm run build:spa        # (opcional) build sem pré-renderização
 ```
+
+### Pré-renderização (SEO)
+
+O `npm run build` faz três passos: compila o site, compila uma versão para servidor (`src/entry-server.jsx`) e roda `scripts/prerender.mjs`, que grava o HTML completo da página dentro de `dist/index.html`. Assim o Google e quem abre sem JavaScript recebem o texto pronto, e no navegador o React "hidrata" a página em vez de recriá-la. Não usa nenhum pacote extra.
+
+Se criar componentes que usam `window` ou `document`, deixe isso dentro de `useEffect`, para não quebrar o build.
 
 ## Configurar (faça antes de publicar)
 
@@ -53,6 +60,8 @@ src/
   styles.css       todo o visual (paleta do brand book)
   App.jsx          monta a página
   hooks/useCountdown.js
+  entry-server.jsx  usado só no build, gera o HTML
+scripts/prerender.mjs  injeta o HTML em dist/index.html
   components/
     Header, Hero, Timer, Pain, HowItWorks, AppScreens,
     Timeline, LeadForm, Faq, Footer, StickyCta, Reveal
