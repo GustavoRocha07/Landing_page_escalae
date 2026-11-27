@@ -40,12 +40,18 @@ export default function LeadForm() {
     setSending(true);
     try {
       if (CONFIG.formEndpoint) {
+        const payload = CONFIG.formEndpoint.includes("formsubmit.co")
+          ? { _subject: `Lista de espera Escalaê: ${data.nome}`, _template: "table", ...data }
+          : data;
         const r = await fetch(CONFIG.formEndpoint, {
           method: "POST",
           headers: { "Content-Type": "application/json", Accept: "application/json" },
-          body: JSON.stringify(data),
+          body: JSON.stringify(payload),
         });
-        if (!r.ok) throw new Error(`http ${r.status}`);
+        const resp = await r.json().catch(() => ({}));
+        if (!r.ok || resp.success === false || resp.success === "false") {
+          throw new Error(resp.message || `http ${r.status}`);
+        }
         form.reset();
         setStatus({
           type: "ok",

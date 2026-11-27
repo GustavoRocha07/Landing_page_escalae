@@ -6,7 +6,7 @@ export const CONFIG = {
   betaTexto: "março de 2027",
   rotuloTimer: "Início dos testes · previsão",
   regiao: import.meta.env.VITE_REGIAO || "sua região",
-  formEndpoint: import.meta.env.VITE_FORM_ENDPOINT || "",
+  formEndpoint: import.meta.env.VITE_FORM_ENDPOINT || "https://formsubmit.co/ajax/uxxcontato@gmail.com",
   whatsapp: import.meta.env.VITE_WHATSAPP || "",
   email: import.meta.env.VITE_EMAIL || "",
   instagram: "escalaefut",
